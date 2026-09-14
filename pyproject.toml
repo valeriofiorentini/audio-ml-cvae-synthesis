@@ -3,7 +3,7 @@ name = "art"
 version = "0.1.0"
 description = "Audio Analysis, ML Classification, Recommendation System, and CVAE Audio Generation"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.10,<3.13"
 dependencies = [
     "catboost>=1.2.0",
     "ipython>=8.0.0",

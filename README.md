@@ -17,15 +17,15 @@ Il progetto affronta l'analisi avanzata, la classificazione automatica dei gener
 ### Funzionalità Principali
 
 1. **Analisi Esplorativa dei Dati (EDA)**: Estrazione ed elaborazione delle caratteristiche spettrali (MFCC, Spectrogram, Chroma, Spectral Centroid, Zero Crossing Rate, ecc.).
-2. **Classificazione Audio Ottimizzata**: Valutazione di modelli Machine Learning (XGBoost, CatBoost, LightGBM, Random Forest) in **Stratified 5-Fold Cross-Validation** e ottimizzati tramite **RandomizedSearchCV**.
-3. **Sistema di Raccomandazione Ponderato**: Algoritmo basato sulla metriche di similarità del coseno e K-Nearest Neighbors sui vettori delle feature audio.
-4. **Generazione Audio con CVAE**: Architettura deep learning **Convolutional Variational Autoencoder (CVAE)** ad alta fedeltà a **8000 Hz** con uno spazio latente a **32 dimensioni** per la ricostruzione e sintesi di campioni audio.
+2. **Classificazione Audio Ottimizzata**: Valutazione di modelli Machine Learning (XGBoost, CatBoost, LightGBM, Random Forest, SVM) in **Stratified 5-Fold Cross-Validation**, meta-learning tramite **Stacking Classifier** e ottimizzazione iperparametri con **RandomizedSearchCV**.
+3. **Sistema di Raccomandazione Ponderato**: Algoritmo basato su metriche di similarità del coseno e K-Nearest Neighbors con ponderazione psicoacustica sulle feature audio.
+4. **Generazione Audio con CVAE**: Architettura deep learning **Convolutional Variational Autoencoder (CVAE 1D)** su tracce continue da **30 secondi** a **3000 Hz** (90.000 campioni) con spazio latente a **64 dimensioni**, blocchi residuali ResNet 1D e vocoder post-processing armonico.
 
 ---
 
 ## Setup dell'Ambiente e Installazione
 
-Il progetto utilizza **uv** come package manager veloce e deterministico per l'ambiente **Python 3.14+**.
+Il progetto utilizza **uv** come package manager veloce e deterministico per l'ambiente **Python 3.10 - 3.12** (garantendo la piena compatibilità con TensorFlow 2.15+ e le librerie audio/ML).
 
 ```bash
 # Sincronizza l'ambiente virtuale e installa le dipendenze
